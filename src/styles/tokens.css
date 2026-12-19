@@ -1,15 +1,23 @@
 :root {
-  /* === الألوان الأساسية === */
-  --color-bg: #04092F;
-  --color-surface: #10163A;
-  --color-surface-hover: #1D2244;
-  --color-text: #FCF1DF;
-  --color-text-muted: #C9C5CF;
-  --color-border: rgba(252, 241, 223, 0.14);
+  /* === الألوان الأساسية الدقيقة لهوية the Club. === */
+  --color-bg: #04092f;
+  --color-surface: rgba(10, 18, 74, 0.72);
+  --color-surface-solid: #0a124a;
+  --color-surface-hover: rgba(18, 30, 108, 0.85);
+  --color-text: #fcf1df;
+  --color-text-muted: #c8c5d6;
+  --color-border: rgba(252, 241, 223, 0.16);
+  --nav-bg: rgba(4, 9, 47, 0.72);
 
-  /* === الألوان الثانوية والمساعدة === */
-  --color-accent: #0100E1;
-  --color-accent-alt: #1D2244;
+  /* === ألوان التمييز والشارات === */
+  --color-accent: #fcf1df;
+  --color-electric: #0100e1;
+  --badge-pass-bg: rgba(34, 197, 94, 0.14);
+  --badge-pass-border: rgba(34, 197, 94, 0.4);
+  --badge-pass-text: #86efac;
+  --badge-fail-bg: rgba(239, 68, 68, 0.14);
+  --badge-fail-border: rgba(239, 68, 68, 0.4);
+  --badge-fail-text: #fca5a5;
 
   /* === الخطوط === */
   --font-brand: 'TeX Gyre Adventor', 'Century Gothic', sans-serif;
@@ -21,9 +29,9 @@
   --space-sm: 0.75rem;
   --space-md: 1.5rem;
   --space-lg: 3rem;
-  --space-xl: 5rem;
+  --space-xl: 4.5rem;
   --radius-sm: 8px;
-  --radius-md: 14px;
+  --radius-md: 16px;
 
   /* === طبقات العرض والحركة === */
   --z-bg: 0;

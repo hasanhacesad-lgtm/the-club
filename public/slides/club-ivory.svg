@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560" fill="none">
+  <rect x="40" y="36" width="820" height="488" rx="34" fill="#FFFFFF" stroke="#04092F" stroke-width="2.5"/>
+  <rect x="64" y="60" width="772" height="440" rx="22" stroke="#04092F" stroke-opacity="0.4" stroke-width="1.2" stroke-dasharray="6 8"/>
+  <circle cx="790" cy="108" r="10" fill="#0100E1"/>
+  <text x="96" y="116" fill="#0100E1" font-family="ui-monospace, Menlo, monospace" font-size="22" letter-spacing="4">03 · WARM IVORY</text>
+  <text x="450" y="315" text-anchor="middle" fill="#04092F" font-family="'ITC Avant Garde Gothic Std', 'Century Gothic', Arial, sans-serif" font-size="112" font-weight="700" letter-spacing="-4">the Club.</text>
+  <line x1="96" y1="422" x2="804" y2="422" stroke="#04092F" stroke-opacity="0.55" stroke-width="1.5"/>
+  <text x="96" y="468" fill="#04092F" fill-opacity="0.78" font-family="ui-monospace, Menlo, monospace" font-size="20" letter-spacing="3">#FCF1DF / #04092F</text>
+  <text x="804" y="468" text-anchor="end" fill="#0100E1" font-family="ui-monospace, Menlo, monospace" font-size="20" letter-spacing="2">BRAND SYSTEM</text>
+</svg>
