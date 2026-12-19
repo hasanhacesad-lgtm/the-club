@@ -1,0 +1,47 @@
+/*
+  ضع ملفات الخطوط (.woff2) داخل المجلد: src/assets/fonts/
+  ثم أزل علامات التعليق عن قواعد @font-face أدناه وطابق أسماء الملفات.
+  تم تعليقها افتراضياً حتى ينجح البناء على GitHub Actions فوراً قبل رفع ملفات الخطوط.
+*/
+
+/*
+@font-face {
+  font-family: 'ITC Avant Garde Gothic Std';
+  src: url('../assets/fonts/ITCAvantGardeStd-XLt.woff2') format('woff2');
+  font-weight: 275;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ITC Avant Garde Gothic Std';
+  src: url('../assets/fonts/ITCAvantGardeStd-Bk.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ITC Avant Garde Gothic Std';
+  src: url('../assets/fonts/ITCAvantGardeStd-Md.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ITC Avant Garde Gothic Std';
+  src: url('../assets/fonts/ITCAvantGardeStd-Demi.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ITC Avant Garde Gothic Std';
+  src: url('../assets/fonts/ITCAvantGardeStd-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+*/

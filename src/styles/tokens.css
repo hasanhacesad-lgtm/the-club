@@ -1,0 +1,34 @@
+:root {
+  /* === الألوان الأساسية === */
+  --color-bg: #04092F;
+  --color-surface: #10163A;
+  --color-surface-hover: #1D2244;
+  --color-text: #FCF1DF;
+  --color-text-muted: #C9C5CF;
+  --color-border: rgba(252, 241, 223, 0.14);
+
+  /* === الألوان الثانوية والمساعدة === */
+  --color-accent: #0100E1;
+  --color-accent-alt: #1D2244;
+
+  /* === الخطوط === */
+  --font-brand: 'ITC Avant Garde Gothic Std', 'Century Gothic', sans-serif;
+  --font-brand-condensed: 'ITC Avant Garde Gothic Std Condensed', var(--font-brand);
+  --font-ui: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* === المسافات والانحناءات === */
+  --container-max: 1180px;
+  --space-sm: 0.75rem;
+  --space-md: 1.5rem;
+  --space-lg: 3rem;
+  --space-xl: 5rem;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+
+  /* === طبقات العرض والحركة === */
+  --z-bg: 0;
+  --z-content: 10;
+  --z-nav: 50;
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
