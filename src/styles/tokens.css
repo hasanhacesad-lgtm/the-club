@@ -12,8 +12,7 @@
   --color-accent-alt: #1D2244;
 
   /* === الخطوط === */
-  --font-brand: 'ITC Avant Garde Gothic Std', 'Century Gothic', sans-serif;
-  --font-brand-condensed: 'ITC Avant Garde Gothic Std Condensed', var(--font-brand);
+  --font-brand: 'TeX Gyre Adventor', 'Century Gothic', sans-serif;
   --font-ui: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 

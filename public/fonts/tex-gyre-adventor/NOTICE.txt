@@ -1,0 +1,12 @@
+TeX Gyre Adventor 2.609 — GUST e-Foundry
+Bundled here: the four original, byte-for-byte OpenType faces from the
+official OpenType distribution. No glyphs, metadata, or filenames were modified.
+This site does not bundle the additional TeX, Type 1, metric or source files.
+Obtain the complete, unmodified work (including the TDS distribution) from:
+https://www.gust.org.pl/projects/e-foundry/tex-gyre/adventor
+Full TDS archive for 2.609:
+https://www.gust.org.pl/projects/e-foundry/tex-gyre/adventor/tg_adventor-TDS_distr-2_609-31_03_2026.zip
+OpenType archive:
+https://www.gust.org.pl/projects/e-foundry/tex-gyre/adventor/tg_adventor-otf-2_609-31_03_2026.zip
+See GUST-FONT-LICENSE.txt, LPPL-1.3c.txt and MANIFEST-TeX-Gyre-Adventor.txt.
+The Club does not imply support or endorsement by GUST or the font authors.
