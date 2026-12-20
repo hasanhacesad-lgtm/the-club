@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { brandConfig } from './config/brand.config';
-import ParticleRays from './components/bits/ParticleRays';
+import ClubCirclesBg from './components/ui/ClubCirclesBg';
 import LiquidDrag from './components/bits/LiquidDrag';
 import LogoAnatomy from './sections/LogoAnatomy';
 import ShowcaseGrid from './sections/ShowcaseGrid';
@@ -11,15 +11,22 @@ import ContrastChecker from './sections/ContrastChecker';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const BG_MODES = [
+  { id: 'functional', label: 'باترن الدوائر: وظيفي ●' },
+  { id: 'decorative', label: 'باترن الدوائر: زخرفي ◉' },
+  { id: 'off', label: 'باترن الدوائر: متوقف ○' },
+];
+
 export default function App() {
   const [activeThemeIndex, setActiveThemeIndex] = useState(0);
   const [syncPageTheme, setSyncPageTheme] = useState(true);
-  const [raysEnabled, setRaysEnabled] = useState(true);
+  const [bgModeIndex, setBgModeIndex] = useState(0);
   const mainRef = useRef(null);
 
   const themes = brandConfig.backgroundThemes;
   const activeTheme = themes[activeThemeIndex] || themes[0];
   const effectiveTheme = syncPageTheme ? activeTheme : themes[0];
+  const currentBgMode = BG_MODES[bgModeIndex];
 
   /* بناء مسارات الشرائح بـ BASE_URL لضمان عملها على GitHub Pages */
   const liquidItems = useMemo(
@@ -70,32 +77,18 @@ export default function App() {
     return () => mm.revert();
   }, []);
 
+  const cycleBgMode = () => {
+    setBgModeIndex((prev) => (prev + 1) % BG_MODES.length);
+  };
+
   return (
     <>
-      {/* 1. خلفية Particle Rays الرسمية من React Bits — متزامنة مع ألوان the Club. */}
-      {raysEnabled && (
-        <div className="rays-bg-layer" aria-hidden="true">
-          <ParticleRays
-            color={effectiveTheme.rays.color}
-            particleColor={effectiveTheme.rays.particleColor}
-            intensity={effectiveTheme.rays.intensity}
-            lightMode={effectiveTheme.rays.lightMode}
-            spread={1.15}
-            length={1.1}
-            originX={0.5}
-            angle={0}
-            rayCount={12}
-            particleCount={5500}
-            particleSize={1}
-            speed={0.75}
-            sparkle={0.9}
-            hoverRadius={0.16}
-            rippleStrength={0.85}
-            rippleSpeed={1}
-            intro={true}
-            introDuration={1.5}
-          />
-        </div>
+      {/* 1. خلفية الدوائر المصمتة المستلهمة من هوية the Club. — متزامنة مع LiquidDrag */}
+      {currentBgMode.id !== 'off' && (
+        <ClubCirclesBg
+          colors={effectiveTheme.circles[currentBgMode.id]}
+          mode={currentBgMode.id}
+        />
       )}
 
       <div className="app-shell">
@@ -133,7 +126,7 @@ export default function App() {
                     ({activeTheme.background})
                   </span>
                 </span>
-                <span className="stage-hint">اسحب للتبديل أو انقر في الصفحة لإطلاق موجة الضوء</span>
+                <span className="stage-hint">اسحب للتبديل بين عوالم الهوية الثلاثة</span>
               </div>
 
               <div className="stage-actions">
@@ -148,11 +141,10 @@ export default function App() {
 
                 <button
                   type="button"
-                  className={`sync-toggle ${raysEnabled ? 'is-on' : ''}`}
-                  aria-pressed={raysEnabled}
-                  onClick={() => setRaysEnabled((prev) => !prev)}
+                  className={`sync-toggle ${currentBgMode.id !== 'off' ? 'is-on' : ''}`}
+                  onClick={cycleBgMode}
                 >
-                  {raysEnabled ? 'إضاءة الأشعة: مفعّلة ✦' : 'إضاءة الأشعة: متوقفة'}
+                  {currentBgMode.label}
                 </button>
               </div>
             </div>
