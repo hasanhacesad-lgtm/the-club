@@ -1,0 +1,366 @@
+.bento-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.bento-subtitle {
+  color: var(--color-text-muted);
+  font-size: 0.96rem;
+  max-width: 56ch;
+}
+
+.bento-count {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  color: var(--color-text-muted);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+/* شبكة Bento غير متماثلة بأسلوب تحريري */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  gap: 1.25rem;
+}
+
+.bento-card {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  text-align: right;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    transform 0.35s var(--ease-smooth),
+    border-color 0.25s,
+    box-shadow 0.35s;
+}
+
+.bento-span-wide {
+  grid-column: span 8;
+}
+
+.bento-span-tall {
+  grid-column: span 4;
+  grid-row: span 2;
+}
+
+.bento-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-accent);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.26);
+}
+
+.bento-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #04092f;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.bento-span-wide .bento-card-media {
+  aspect-ratio: 16 / 9;
+}
+
+.bento-span-tall .bento-card-media {
+  aspect-ratio: auto;
+  flex: 1;
+  min-height: 360px;
+}
+
+.bento-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s var(--ease-smooth);
+}
+
+.bento-card:hover .bento-card-media img {
+  transform: scale(1.04);
+}
+
+.bento-expand-pill {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  padding: 0.3rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(4, 9, 47, 0.78);
+  color: #fcf1df;
+  border: 1px solid rgba(252, 241, 223, 0.25);
+  backdrop-filter: blur(8px);
+  font-size: 0.78rem;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.25s ease, transform 0.25s var(--ease-smooth);
+}
+
+.bento-card:hover .bento-expand-pill {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bento-card-body {
+  padding: 1.2rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.bento-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.bento-category {
+  font-size: 0.78rem;
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.bento-code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.bento-card-title {
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.bento-card-desc {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+}
+
+.bento-card-footer {
+  margin-top: 0.55rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.bento-specs {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.bento-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.bento-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  display: inline-block;
+}
+
+/* نافذة العرض المكبّر (Lightbox) */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(4, 9, 47, 0.86);
+  backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 3vw, 2rem);
+  animation: lbFade 0.22s ease;
+}
+
+.lightbox-dialog {
+  width: min(100%, 1040px);
+  max-height: 92vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+  animation: lbRise 0.28s var(--ease-smooth);
+}
+
+.lightbox-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.lightbox-meta-head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.lightbox-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.lightbox-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.lightbox-icon-btn:hover {
+  border-color: var(--color-accent);
+  background: var(--color-surface-hover);
+}
+
+.lightbox-stage {
+  flex: 1;
+  min-height: 0;
+  background: rgba(4, 9, 47, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  overflow: hidden;
+}
+
+.lightbox-image {
+  max-width: 100%;
+  max-height: 58vh;
+  border-radius: 12px;
+  object-fit: contain;
+  display: block;
+}
+
+.lightbox-footer {
+  padding: 1.15rem 1.35rem;
+  border-top: 1px solid var(--color-border);
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.lightbox-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.lightbox-desc {
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+}
+
+.lightbox-specs-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.lightbox-specs-label {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.lightbox-specs-value {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.lightbox-color-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+}
+
+.lightbox-color-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+@keyframes lbFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes lbRise {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 980px) {
+  .bento-card,
+  .bento-span-wide,
+  .bento-span-tall {
+    grid-column: span 6;
+    grid-row: span 1;
+  }
+
+  .bento-span-tall .bento-card-media {
+    aspect-ratio: 16 / 10;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  .bento-card,
+  .bento-span-wide,
+  .bento-span-tall {
+    grid-column: span 12;
+  }
+
+  .lightbox-footer {
+    grid-template-columns: 1fr;
+  }
+}

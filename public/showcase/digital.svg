@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" fill="none">
+  <rect width="800" height="560" fill="#04092F"/>
+  <!-- Browser frame -->
+  <rect x="64" y="56" width="672" height="448" rx="20" fill="#09114A" stroke="#FCF1DF" stroke-opacity="0.2" stroke-width="1.5"/>
+  <line x1="64" y1="108" x2="736" y2="108" stroke="#FCF1DF" stroke-opacity="0.14" stroke-width="1"/>
+  <circle cx="98" cy="82" r="6" fill="#FCF1DF" fill-opacity="0.35"/>
+  <circle cx="120" cy="82" r="6" fill="#FCF1DF" fill-opacity="0.35"/>
+  <circle cx="142" cy="82" r="6" fill="#0100E1"/>
+  <rect x="256" y="70" width="288" height="24" rx="12" fill="#04092F"/>
+  <text x="400" y="86" text-anchor="middle" fill="#FCF1DF" fill-opacity="0.65" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="1.5">theclub.design</text>
+  <!-- Hero UI mockup inside -->
+  <rect x="104" y="140" width="350" height="196" rx="14" fill="#0100E1"/>
+  <text x="132" y="218" fill="#FCF1DF" font-family="'ITC Avant Garde Gothic Std', 'Century Gothic', Arial, sans-serif" font-size="48" font-weight="700" letter-spacing="-2">the Club.</text>
+  <rect x="132" y="246" width="124" height="32" rx="16" fill="#FCF1DF"/>
+  <text x="194" y="266" text-anchor="middle" fill="#04092F" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">EXPLORE</text>
+  <!-- Side cards -->
+  <rect x="476" y="140" width="220" height="90" rx="14" fill="#04092F" stroke="#FCF1DF" stroke-opacity="0.18"/>
+  <text x="500" y="178" fill="#FCF1DF" font-family="ui-monospace, Menlo, monospace" font-size="12" letter-spacing="2">CONTRAST 18.2:1</text>
+  <text x="500" y="204" fill="#FCF1DF" fill-opacity="0.6" font-family="ui-monospace, Menlo, monospace" font-size="11">WCAG AAA PASS</text>
+
+  <rect x="476" y="246" width="220" height="90" rx="14" fill="#FCF1DF"/>
+  <text x="500" y="286" fill="#04092F" font-family="'ITC Avant Garde Gothic Std', 'Century Gothic', Arial, sans-serif" font-size="22" font-weight="700">Light Surface</text>
+  <text x="500" y="312" fill="#0100E1" font-family="ui-monospace, Menlo, monospace" font-size="11">#FCF1DF / #04092F</text>
+
+  <rect x="104" y="358" width="592" height="112" rx="14" fill="#04092F" stroke="#FCF1DF" stroke-opacity="0.14"/>
+  <text x="132" y="424" fill="#FCF1DF" fill-opacity="0.88" font-family="'ITC Avant Garde Gothic Std', 'Century Gothic', Arial, sans-serif" font-size="40" font-weight="600" letter-spacing="-1">Aa Bb Cc 0123</text>
+  <text x="668" y="420" text-anchor="end" fill="#FCF1DF" fill-opacity="0.55" font-family="ui-monospace, Menlo, monospace" font-size="12">ITC AVANT GARDE STD</text>
+</svg>

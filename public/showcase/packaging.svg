@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" fill="none">
+  <rect width="640" height="560" fill="#FCF1DF"/>
+  <!-- Tote bag handles -->
+  <path d="M236 168 C236 74, 404 74, 404 168" stroke="#04092F" stroke-width="18" stroke-linecap="round" fill="none"/>
+  <!-- Bag body -->
+  <rect x="148" y="164" width="344" height="332" rx="12" fill="#04092F"/>
+  <rect x="148" y="164" width="344" height="18" fill="#0100E1"/>
+  <text x="320" y="346" text-anchor="middle" fill="#FCF1DF" font-family="'ITC Avant Garde Gothic Std', 'Century Gothic', Arial, sans-serif" font-size="60" font-weight="700" letter-spacing="-2.5">the Club.</text>
+  <text x="320" y="446" text-anchor="middle" fill="#FCF1DF" fill-opacity="0.6" font-family="ui-monospace, Menlo, monospace" font-size="12" letter-spacing="3.5">HEAVY CANVAS · MERCH</text>
+</svg>

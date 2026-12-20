@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 840" fill="none">
+  <rect width="640" height="840" fill="#0100E1"/>
+  <!-- Poster sheet -->
+  <rect x="76" y="64" width="488" height="712" fill="#04092F" stroke="#FCF1DF" stroke-opacity="0.22" stroke-width="1.5"/>
+  <!-- Electric blue graphic block -->
+  <rect x="116" y="108" width="408" height="270" fill="#0100E1"/>
+  <circle cx="320" cy="243" r="102" stroke="#FCF1DF" stroke-width="1.5" stroke-opacity="0.75"/>
+  <circle cx="320" cy="243" r="46" fill="#FCF1DF"/>
+  <text x="116" y="458" fill="#FCF1DF" font-family="'ITC Avant Garde Gothic Std', 'Century Gothic', Arial, sans-serif" font-size="88" font-weight="700" letter-spacing="-4">the</text>
+  <text x="116" y="544" fill="#FCF1DF" font-family="'ITC Avant Garde Gothic Std', 'Century Gothic', Arial, sans-serif" font-size="88" font-weight="700" letter-spacing="-4">Club.</text>
+  <line x1="116" y1="596" x2="524" y2="596" stroke="#FCF1DF" stroke-opacity="0.28" stroke-width="1.5"/>
+  <text x="116" y="640" fill="#FCF1DF" fill-opacity="0.8" font-family="ui-monospace, Menlo, monospace" font-size="15" letter-spacing="3">EXHIBITION SERIES 01</text>
+  <text x="116" y="672" fill="#FCF1DF" fill-opacity="0.52" font-family="ui-monospace, Menlo, monospace" font-size="13" letter-spacing="2">MIDNIGHT NAVY · ELECTRIC BLUE · IVORY</text>
+  <rect x="116" y="704" width="48" height="14" fill="#FCF1DF"/>
+  <rect x="172" y="704" width="48" height="14" fill="#0100E1"/>
+</svg>

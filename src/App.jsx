@@ -1,14 +1,21 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { brandConfig } from './config/brand.config';
 import ParticleRays from './components/bits/ParticleRays';
 import LiquidDrag from './components/bits/LiquidDrag';
+import LogoAnatomy from './sections/LogoAnatomy';
+import ShowcaseGrid from './sections/ShowcaseGrid';
 import ContrastChecker from './sections/ContrastChecker';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
   const [activeThemeIndex, setActiveThemeIndex] = useState(0);
   const [syncPageTheme, setSyncPageTheme] = useState(true);
   const [raysEnabled, setRaysEnabled] = useState(true);
   const [copiedHex, setCopiedHex] = useState(null);
+  const mainRef = useRef(null);
 
   const themes = brandConfig.backgroundThemes;
   const activeTheme = themes[activeThemeIndex] || themes[0];
@@ -35,6 +42,47 @@ export default function App() {
       rootStyle.setProperty(key, value);
     });
   }, [effectiveTheme]);
+
+  /* حركات الكشف المتتابعة لأقسام الألوان وسلم المقاسات عبر GSAP */
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const ctx = gsap.context(() => {
+        gsap.from('.swatch-card', {
+          y: 30,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: '#colors',
+            start: 'top 80%',
+            once: true,
+          },
+        });
+
+        gsap.from('.ladder-row', {
+          x: -24,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: '#typography',
+            start: 'top 82%',
+            once: true,
+          },
+        });
+      }, mainRef);
+
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
+  }, []);
 
   const handleCopyHex = async (hex) => {
     try {
@@ -84,6 +132,8 @@ export default function App() {
             <nav aria-label="التنقل الرئيسي">
               <ul className="nav-links">
                 <li><a href="#hero">الخلفيات</a></li>
+                <li><a href="#manifesto">التشريح</a></li>
+                <li><a href="#showcase">التطبيقات</a></li>
                 <li><a href="#colors">الألوان</a></li>
                 <li><a href="#contrast">التباين</a></li>
                 <li><a href="#typography">التايبوغرافي</a></li>
@@ -92,8 +142,8 @@ export default function App() {
           </div>
         </header>
 
-        <main className="container">
-          {/* 2. مسرح Liquid Drag الرسمي (100% verbatim) للتبديل بين خلفيات هوية the Club. */}
+        <main ref={mainRef} className="container">
+          {/* المشهد 1: مسرح Liquid Drag الرسمي للتبديل بين خلفيات هوية the Club. */}
           <section id="hero" className="stage-section">
             <div className="stage-toolbar">
               <div className="stage-status">
@@ -148,7 +198,7 @@ export default function App() {
                 shine={0.55}
                 titleSize={0.95}
                 imageSize={0.9}
-                fontFamily="'TeX Gyre Adventor', 'Century Gothic', Arial, sans-serif"
+                fontFamily="'ITC Avant Garde Gothic Std', 'Century Gothic', Arial, sans-serif"
                 fontWeight={700}
                 maxDpr={1.5}
                 onIndexChange={setActiveThemeIndex}
@@ -157,8 +207,18 @@ export default function App() {
             </div>
           </section>
 
-          {/* لوحة الألوان */}
+          {/* المشهد 2: فلسفة الهوية وتشريح مساحة الأمان للشعار (GSAP) */}
+          <LogoAnatomy
+            brandName={brandConfig.name}
+            manifesto={brandConfig.manifestoAr}
+          />
+
+          {/* المشهد 3: شبكة تطبيقات الهوية (Editorial Bento Grid + Lightbox + GSAP) */}
+          <ShowcaseGrid items={brandConfig.applications} />
+
+          {/* المشهد 4: لوحة الألوان الأساسية */}
           <section id="colors" className="section">
+            <span className="editorial-kicker">03 — نظام الألوان</span>
             <h2 className="section-title">لوحة الألوان الأساسية</h2>
             <p className="section-lead">انقر على أي بطاقة لون لنسخ كود الـ HEX مباشرة.</p>
             <div className="palette-grid">
@@ -195,6 +255,7 @@ export default function App() {
 
           {/* سلم المقاسات */}
           <section id="typography" className="section" style={{ borderBottom: 'none' }}>
+            <span className="editorial-kicker">04 — سلم الخطوط</span>
             <h2 className="section-title">سلم المقاسات (Size Ladder)</h2>
             <div className="ladder-list brand-ltr">
               {brandConfig.sizeLadder.map((size) => (

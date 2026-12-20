@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="wall" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070E42"/>
+      <stop offset="100%" stop-color="#030620"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#0100E1" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#0100E1" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#wall)"/>
+  <!-- Architectural louvers -->
+  <g stroke="#FCF1DF" stroke-opacity="0.05" stroke-width="2">
+    <line x1="80" y1="0" x2="80" y2="540"/>
+    <line x1="160" y1="0" x2="160" y2="540"/>
+    <line x1="240" y1="0" x2="240" y2="540"/>
+    <line x1="720" y1="0" x2="720" y2="540"/>
+    <line x1="800" y1="0" x2="800" y2="540"/>
+    <line x1="880" y1="0" x2="880" y2="540"/>
+  </g>
+  <ellipse cx="480" cy="270" rx="340" ry="170" fill="url(#halo)"/>
+  <!-- Backlit plaque -->
+  <rect x="210" y="138" width="540" height="264" rx="18" fill="#04092F" stroke="#FCF1DF" stroke-opacity="0.34" stroke-width="2"/>
+  <text x="480" y="294" text-anchor="middle" fill="#FCF1DF" font-family="'ITC Avant Garde Gothic Std', 'Century Gothic', Arial, sans-serif" font-size="94" font-weight="700" letter-spacing="-4">the Club.</text>
+  <circle cx="242" cy="170" r="4" fill="#FCF1DF" fill-opacity="0.45"/>
+  <circle cx="718" cy="170" r="4" fill="#FCF1DF" fill-opacity="0.45"/>
+  <circle cx="242" cy="370" r="4" fill="#FCF1DF" fill-opacity="0.45"/>
+  <circle cx="718" cy="370" r="4" fill="#FCF1DF" fill-opacity="0.45"/>
+</svg>
