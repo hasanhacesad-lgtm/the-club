@@ -1,26 +1,76 @@
 :root {
-  /* === الألوان الأساسية الدقيقة لهوية the Club. === */
-  --color-bg: #04092f;
-  --color-surface: rgba(10, 18, 74, 0.72);
-  --color-surface-solid: #0a124a;
-  --color-surface-hover: rgba(18, 30, 108, 0.85);
-  --color-text: #fcf1df;
-  --color-text-muted: #c8c5d6;
-  --color-border: rgba(252, 241, 223, 0.16);
-  --nav-bg: rgba(4, 9, 47, 0.72);
+  /* === CSS Tokens — Primary (معتمد نهائياً) === */
+  --club-electric-blue: #0100E1;
+  --club-midnight-navy: #04092F;
+  --club-warm-ivory: #FCF1DF;
 
-  /* === ألوان التمييز والشارات === */
-  --color-accent: #fcf1df;
-  --color-electric: #0100e1;
-  --badge-pass-bg: rgba(34, 197, 94, 0.14);
-  --badge-pass-border: rgba(34, 197, 94, 0.4);
-  --badge-pass-text: #86efac;
-  --badge-fail-bg: rgba(239, 68, 68, 0.14);
-  --badge-fail-border: rgba(239, 68, 68, 0.4);
-  --badge-fail-text: #fca5a5;
+  /* === CSS Tokens — Color Scales (مقترح + الأساسي المعتمد) === */
+  --club-electric-blue-100: #E6E6FC;
+  --club-electric-blue-200: #B3B3F6;
+  --club-electric-blue-300: #8080F0;
+  --club-electric-blue-400: #4D4DEA;
+  --club-electric-blue-500: #0100E1;
+  --club-electric-blue-600: #0100B4;
+  --club-electric-blue-700: #010087;
+  --club-electric-blue-800: #01005A;
+  --club-electric-blue-900: #00002D;
+
+  --club-midnight-navy-100: #E6E6EA;
+  --club-midnight-navy-200: #B4B5C1;
+  --club-midnight-navy-300: #828497;
+  --club-midnight-navy-400: #4F536D;
+  --club-midnight-navy-500: #363A59;
+  --club-midnight-navy-600: #1D2244;
+  --club-midnight-navy-700: #04092F;
+  --club-midnight-navy-800: #030722;
+  --club-midnight-navy-900: #020418;
+
+  --club-warm-ivory-100: #FEFBF5;
+  --club-warm-ivory-200: #FDF8EF;
+  --club-warm-ivory-300: #FCF1DF;
+  --club-warm-ivory-400: #E3D9C9;
+  --club-warm-ivory-500: #CABFB1;
+  --club-warm-ivory-600: #B0A89C;
+  --club-warm-ivory-700: #978D82;
+  --club-warm-ivory-800: #7E776F;
+  --club-warm-ivory-900: #655F59;
+
+  /* === الألوان الثانوية المقترحة (غير معتمدة نهائياً) === */
+  --club-acid-lime: #DDF54B;
+  --club-vivid-orange: #FF6847;
+  --club-dusty-lilac: #C4B9F2;
+  --club-soft-pink: #F4B8CE;
+  --club-cool-mint: #9EDBC7;
+  --club-muted-gold: #E8C568;
+
+  /* === الاستثناءات التقنية === */
+  --club-tech-white: #FFFFFF;
+  --club-tech-black: #000000;
+
+  /* === متغيرات الواجهة الدلالية (تتبدّل ديناميكياً مع LiquidDrag) === */
+  --color-bg: var(--club-midnight-navy-700);
+  --color-surface: rgba(29, 34, 68, 0.74);
+  --color-surface-solid: var(--club-midnight-navy-600);
+  --color-surface-hover: rgba(54, 58, 89, 0.84);
+  --color-text: var(--club-warm-ivory-300);
+  --color-text-muted: var(--club-warm-ivory-500);
+  --color-border: rgba(252, 241, 223, 0.16);
+  --nav-bg: rgba(4, 9, 47, 0.76);
+
+  --color-accent: var(--club-warm-ivory-300);
+  --color-electric: var(--club-electric-blue-500);
+
+  /* === شارات التباين === */
+  --badge-pass-bg: rgba(158, 219, 199, 0.14);
+  --badge-pass-border: rgba(158, 219, 199, 0.45);
+  --badge-pass-text: var(--club-cool-mint);
+  --badge-fail-bg: rgba(255, 104, 71, 0.15);
+  --badge-fail-border: rgba(255, 104, 71, 0.45);
+  --badge-fail-text: var(--club-vivid-orange);
 
   /* === الخطوط === */
-  --font-brand: 'TeX Gyre Adventor', 'Century Gothic', sans-serif;
+  --font-brand: 'ITC Avant Garde Gothic Std', 'Century Gothic', sans-serif;
+  --font-brand-condensed: 'ITC Avant Garde Gothic Std Condensed', var(--font-brand);
   --font-ui: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 

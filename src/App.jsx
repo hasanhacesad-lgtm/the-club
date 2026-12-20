@@ -6,6 +6,7 @@ import ParticleRays from './components/bits/ParticleRays';
 import LiquidDrag from './components/bits/LiquidDrag';
 import LogoAnatomy from './sections/LogoAnatomy';
 import ShowcaseGrid from './sections/ShowcaseGrid';
+import ColorSystem from './sections/ColorSystem';
 import ContrastChecker from './sections/ContrastChecker';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -14,14 +15,13 @@ export default function App() {
   const [activeThemeIndex, setActiveThemeIndex] = useState(0);
   const [syncPageTheme, setSyncPageTheme] = useState(true);
   const [raysEnabled, setRaysEnabled] = useState(true);
-  const [copiedHex, setCopiedHex] = useState(null);
   const mainRef = useRef(null);
 
   const themes = brandConfig.backgroundThemes;
   const activeTheme = themes[activeThemeIndex] || themes[0];
   const effectiveTheme = syncPageTheme ? activeTheme : themes[0];
 
-  /* بناء مسارات الشرائح بـ BASE_URL لضمان عملها على GitHub Pages بدون أخطاء 404 */
+  /* بناء مسارات الشرائح بـ BASE_URL لضمان عملها على GitHub Pages */
   const liquidItems = useMemo(
     () =>
       themes.map(({ title, image, background, color, imageScale, alt }) => ({
@@ -43,26 +43,12 @@ export default function App() {
     });
   }, [effectiveTheme]);
 
-  /* حركات الكشف المتتابعة لأقسام الألوان وسلم المقاسات عبر GSAP */
+  /* حركة كشف متتابعة لسلم المقاسات عبر GSAP */
   useEffect(() => {
     const mm = gsap.matchMedia();
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
-        gsap.from('.swatch-card', {
-          y: 30,
-          opacity: 0,
-          duration: 0.75,
-          stagger: 0.1,
-          ease: 'power3.out',
-          clearProps: 'transform',
-          scrollTrigger: {
-            trigger: '#colors',
-            start: 'top 80%',
-            once: true,
-          },
-        });
-
         gsap.from('.ladder-row', {
           x: -24,
           opacity: 0,
@@ -83,16 +69,6 @@ export default function App() {
 
     return () => mm.revert();
   }, []);
-
-  const handleCopyHex = async (hex) => {
-    try {
-      await navigator.clipboard.writeText(hex);
-      setCopiedHex(hex);
-      setTimeout(() => setCopiedHex(null), 1500);
-    } catch {
-      // تجاهل في حال عدم توفر إذن الحافظة
-    }
-  };
 
   return (
     <>
@@ -216,46 +192,25 @@ export default function App() {
           {/* المشهد 3: شبكة تطبيقات الهوية (Editorial Bento Grid + Lightbox + GSAP) */}
           <ShowcaseGrid items={brandConfig.applications} />
 
-          {/* المشهد 4: لوحة الألوان الأساسية */}
-          <section id="colors" className="section">
-            <span className="editorial-kicker">03 — نظام الألوان</span>
-            <h2 className="section-title">لوحة الألوان الأساسية</h2>
-            <p className="section-lead">انقر على أي بطاقة لون لنسخ كود الـ HEX مباشرة.</p>
-            <div className="palette-grid">
-              {brandConfig.palette.map((color) => (
-                <button
-                  key={color.hex}
-                  type="button"
-                  className="swatch-card"
-                  onClick={() => handleCopyHex(color.hex)}
-                >
-                  <div
-                    className="swatch-preview"
-                    style={{ backgroundColor: color.hex }}
-                  />
-                  <div className="swatch-meta">
-                    <strong>{color.name}</strong>
-                    <span style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>
-                      {color.role}
-                    </span>
-                    <span className="swatch-hex">
-                      {copiedHex === color.hex ? 'تم النسخ ✓' : color.hex}
-                    </span>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </section>
+          {/* المشهد 4: نظام الألوان الكامل (الأساسية + السلالم + الثانوية المقترحة + القواعد) */}
+          <ColorSystem
+            primary={brandConfig.palette}
+            scales={brandConfig.colorScales}
+            secondary={brandConfig.secondaryPalette}
+            rules={brandConfig.colorRules}
+            brandName={brandConfig.name}
+          />
 
-          {/* فاحص التباين */}
+          {/* فاحص التباين الفوري (مع الأساسية والثانوية المقترحة) */}
           <ContrastChecker
             palette={brandConfig.palette}
+            secondaryPalette={brandConfig.secondaryPalette}
             brandName={brandConfig.name}
           />
 
           {/* سلم المقاسات */}
           <section id="typography" className="section" style={{ borderBottom: 'none' }}>
-            <span className="editorial-kicker">04 — سلم الخطوط</span>
+            <span className="editorial-kicker">05 — سلم الخطوط</span>
             <h2 className="section-title">سلم المقاسات (Size Ladder)</h2>
             <div className="ladder-list brand-ltr">
               {brandConfig.sizeLadder.map((size) => (

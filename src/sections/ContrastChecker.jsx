@@ -31,9 +31,13 @@ function getContrastRatio(hex1, hex2) {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-export default function ContrastChecker({ palette = [], brandName = 'the Club.' }) {
-  const defaultBg = palette[0]?.hex || '#04092F';
-  const defaultFg = palette[2]?.hex || '#FCF1DF';
+export default function ContrastChecker({
+  palette = [],
+  secondaryPalette = [],
+  brandName = 'the Club.',
+}) {
+  const defaultBg = palette.find((c) => c.hex === '#04092F')?.hex || palette[0]?.hex || '#04092F';
+  const defaultFg = palette.find((c) => c.hex === '#FCF1DF')?.hex || palette[2]?.hex || '#FCF1DF';
 
   const [bgInput, setBgInput] = useState(defaultBg);
   const [fgInput, setFgInput] = useState(defaultFg);
@@ -63,11 +67,12 @@ export default function ContrastChecker({ palette = [], brandName = 'the Club.' 
     <section id="contrast" className="section">
       <div className="contrast-header">
         <div>
+          <span className="editorial-kicker">04 — اختبار القراءة</span>
           <h2 className="section-title" style={{ marginBottom: '0.35rem' }}>
             فاحص التباين الفوري (WCAG)
           </h2>
           <p className="contrast-subtitle">
-            اختر زوجاً من ألوان الهوية أو أدخل أي كود لون لاختبار قابلية القراءة.
+            اختبر التباين بين الألوان الأساسية المعتمدة أو الألوان الثانوية المقترحة قبل اعتمادها.
           </p>
         </div>
 
@@ -78,6 +83,7 @@ export default function ContrastChecker({ palette = [], brandName = 'the Club.' 
 
       <div className="contrast-layout">
         <div className="contrast-controls">
+          {/* اختيار لون الخلفية */}
           <div className="contrast-picker-box">
             <label className="contrast-label" htmlFor="bg-hex-input">
               لون الخلفية
@@ -115,8 +121,29 @@ export default function ContrastChecker({ palette = [], brandName = 'the Club.' 
                 </button>
               ))}
             </div>
+
+            {secondaryPalette.length > 0 && (
+              <>
+                <span className="contrast-group-label">ثانوية مقترحة:</span>
+                <div className="contrast-swatches">
+                  {secondaryPalette.map((item) => (
+                    <button
+                      key={`bg-sec-${item.hex}`}
+                      type="button"
+                      title={`${item.name} (${item.hex})`}
+                      className={`contrast-chip ${validBg === normalizeHex(item.hex) ? 'is-active' : ''}`}
+                      onClick={() => setBgInput(item.hex)}
+                    >
+                      <span className="contrast-dot" style={{ backgroundColor: item.hex }} />
+                      <span className="brand-ltr">{item.name}</span>
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
 
+          {/* اختيار لون النص */}
           <div className="contrast-picker-box">
             <label className="contrast-label" htmlFor="fg-hex-input">
               لون النص / الشعار
@@ -154,6 +181,26 @@ export default function ContrastChecker({ palette = [], brandName = 'the Club.' 
                 </button>
               ))}
             </div>
+
+            {secondaryPalette.length > 0 && (
+              <>
+                <span className="contrast-group-label">ثانوية مقترحة:</span>
+                <div className="contrast-swatches">
+                  {secondaryPalette.map((item) => (
+                    <button
+                      key={`fg-sec-${item.hex}`}
+                      type="button"
+                      title={`${item.name} (${item.hex})`}
+                      className={`contrast-chip ${validFg === normalizeHex(item.hex) ? 'is-active' : ''}`}
+                      onClick={() => setFgInput(item.hex)}
+                    >
+                      <span className="contrast-dot" style={{ backgroundColor: item.hex }} />
+                      <span className="brand-ltr">{item.name}</span>
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
         </div>
 

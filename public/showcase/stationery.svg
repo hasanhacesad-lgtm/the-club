@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" fill="none">
   <rect width="800" height="560" fill="#FCF1DF"/>
-  <!-- Letterhead sheet -->
-  <rect x="92" y="54" width="370" height="452" fill="#FFFFFF" stroke="#04092F" stroke-opacity="0.14" stroke-width="1.5"/>
+  <!-- Letterhead sheet using Warm Ivory 100 (#FEFBF5) instead of pure white -->
+  <rect x="92" y="54" width="370" height="452" fill="#FEFBF5" stroke="#04092F" stroke-opacity="0.16" stroke-width="1.5"/>
+  <circle cx="420" cy="96" r="14" fill="#0100E1"/>
   <text x="128" y="112" fill="#04092F" font-family="'ITC Avant Garde Gothic Std', 'Century Gothic', Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="-1.2">the Club.</text>
   <rect x="128" y="132" width="46" height="4" fill="#0100E1"/>
   <g fill="#04092F" fill-opacity="0.16">
@@ -13,14 +14,15 @@
     <rect x="128" y="300" width="180" height="8" rx="4"/>
   </g>
   <line x1="128" y1="448" x2="426" y2="448" stroke="#04092F" stroke-opacity="0.15" stroke-width="1"/>
-  <text x="128" y="476" fill="#04092F" fill-opacity="0.6" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="2">OFFICIAL STATIONERY · 120GSM COTTON</text>
-  <!-- Envelope & Business Card -->
+  <text x="128" y="476" fill="#04092F" fill-opacity="0.6" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="2">OFFICIAL STATIONERY · WARM IVORY 100</text>
+  <!-- Business Cards -->
   <rect x="494" y="96" width="224" height="142" rx="10" fill="#04092F"/>
   <text x="520" y="158" fill="#FCF1DF" font-family="'ITC Avant Garde Gothic Std', 'Century Gothic', Arial, sans-serif" font-size="32" font-weight="700" letter-spacing="-1.2">the Club.</text>
-  <circle cx="688" cy="126" r="6" fill="#0100E1"/>
+  <circle cx="688" cy="126" r="10" fill="#0100E1"/>
   <text x="520" y="212" fill="#FCF1DF" fill-opacity="0.68" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="2">BRAND CARD · FRONT</text>
 
   <rect x="494" y="264" width="224" height="142" rx="10" fill="#0100E1"/>
+  <circle cx="688" cy="294" r="10" fill="#04092F"/>
   <text x="520" y="314" fill="#FCF1DF" font-family="ui-monospace, Menlo, monospace" font-size="12" letter-spacing="2.2">HELLO@THECLUB</text>
   <line x1="520" y1="334" x2="690" y2="334" stroke="#FCF1DF" stroke-opacity="0.35" stroke-width="1"/>
   <text x="520" y="378" fill="#FCF1DF" fill-opacity="0.82" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="2">ELECTRIC EDITION · BACK</text>

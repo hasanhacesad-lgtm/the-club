@@ -58,6 +58,14 @@
   margin-bottom: 0.65rem;
 }
 
+.contrast-group-label {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--color-text-muted);
+  margin-top: 0.75rem;
+  margin-bottom: 0.4rem;
+}
+
 .contrast-input-row {
   display: flex;
   align-items: center;
